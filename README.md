@@ -1,59 +1,145 @@
-# CatalogoApi
+# 🚀 Catálogo Rick and Morty API
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Aplicación web desarrollada con **Angular** que consume la API pública de Rick and Morty para mostrar un catálogo de personajes. Permite buscar personajes por nombre, navegar entre páginas y crear publicaciones mediante una petición POST a JSONPlaceholder.
 
-## Development server
+## 📌 Características
 
-To start a local development server, run:
+- **Catálogo de personajes:** obtiene y muestra personajes desde Rick and Morty API.
+- **Tarjetas dinámicas:** muestra imagen, nombre, especie y estado de cada personaje.
+- **Buscador:** permite encontrar personajes por nombre.
+- **Paginación:** navegación entre páginas mediante botones Anterior y Siguiente.
+- **Manejo de errores:** muestra mensajes cuando ocurre un problema al consultar la API.
+- **Estado de carga:** indica cuando se están obteniendo los datos.
+- **Formulario POST:** permite enviar publicaciones a JSONPlaceholder y visualizar la respuesta del servidor.
+- **Diseño temático:** interfaz inspirada en Rick and Morty, con fondo espacial, estrellas y colores verdes.
 
-```bash
-ng serve
+## 🛠️ Tecnologías utilizadas
+
+- Angular
+- TypeScript
+- HTML5
+- CSS3
+- HttpClient
+- Angular Signals
+- RxJS
+- FormsModule
+
+## 🌐 APIs utilizadas
+
+### 1. Rick and Morty API
+
+API pública utilizada para obtener la información de los personajes.
+
+**Endpoints utilizados:**
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | `/api/character` | Obtener personajes |
+| GET | `/api/character/:id` | Obtener un personaje por ID |
+| GET | `/api/character?page=2` | Obtener personajes de otra página |
+| GET | `/api/character?name=rick` | Buscar personajes por nombre |
+
+**Campos utilizados:**
+
+- `id`: identificador del personaje.
+- `name`: nombre.
+- `status`: estado.
+- `species`: especie.
+- `image`: imagen.
+
+Documentación: https://rickandmortyapi.com/documentation
+
+### 2. JSONPlaceholder
+
+API utilizada para simular el envío de publicaciones mediante el método POST.
+
+**Endpoint:**
+
+`https://jsonplaceholder.typicode.com/posts`
+
+**Datos enviados:**
+
+- `title`: título de la publicación.
+- `body`: contenido.
+- `userId`: identificador del usuario.
+
+La API devuelve el objeto creado con un identificador (`id`).
+
+Documentación: https://jsonplaceholder.typicode.com/guide/
+
+## 📁 Estructura del proyecto
+
+```text
+src/
+└── app/
+    ├── interfaces/
+    │   └── personaje.ts
+    ├── services/
+    │   └── api.service.ts
+    ├── components/
+    │   ├── lista/
+    │   │   ├── lista.component.ts
+    │   │   ├── lista.component.html
+    │   │   └── lista.component.css
+    │   └── tarjeta/
+    │       ├── tarjeta.component.ts
+    │       ├── tarjeta.component.html
+    │       └── tarjeta.component.css
+    ├── app.component.ts
+    └── app.config.ts
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## ⚙️ Instalación y ejecución
 
-## Code scaffolding
+### Requisitos
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js
+- npm
+- Angular CLI
+- Visual Studio Code
 
-```bash
-ng generate component component-name
-```
+### Pasos
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+1. Clonar el repositorio:
 
 ```bash
-ng build
+git clone https://github.com/TU-USUARIO/catalogo-api.git
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+2. Entrar a la carpeta:
 
 ```bash
-ng test
+cd catalogo-api
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+3. Instalar dependencias:
 
 ```bash
-ng e2e
+npm install
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+4. Ejecutar el proyecto:
 
-## Additional Resources
+```bash
+ng serve -o
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+5. Abrir en el navegador:
+
+`http://localhost:4200`
+
+## 🧩 Funcionalidades adicionales
+
+El proyecto incluye tres funcionalidades adicionales:
+
+1. **Paginación:** permite navegar entre los personajes utilizando la información `info.next` e `info.prev` proporcionada por la API.
+2. **Buscador:** utiliza el parámetro `name` de Rick and Morty API para filtrar personajes.
+3. **Formulario POST:** envía información a JSONPlaceholder y muestra el objeto devuelto por el servidor.
+
+## 🎯 Objetivo del proyecto
+
+Practicar el consumo de APIs RESTful en Angular mediante HttpClient, modelar respuestas JSON con interfaces TypeScript, utilizar servicios para organizar las peticiones HTTP y administrar estados de carga y error mediante Signals.
+
+---
+
+**Proyecto académico desarrollado con Angular.**

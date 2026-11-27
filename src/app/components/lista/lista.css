@@ -1,0 +1,156 @@
+
+.contenedor {
+  padding: 30px;
+  max-width: 1400px;
+  margin: auto;
+  min-height: 100vh;
+}
+
+h1 {
+  text-align: center;
+  color: #8df5b5;
+  font-size: 36px;
+  text-shadow: 0 0 15px #38e879;
+  margin-bottom: 35px;
+}
+
+h2 {
+  color: #8df5b5;
+}
+
+/* BUSCADOR */
+.buscador {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+input, textarea {
+  padding: 12px;
+  border: 1px solid #526b85;
+  border-radius: 8px;
+  background: #151d36;
+  color: white;
+  font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a5b3c9;
+}
+
+.buscador input {
+  width: 300px;
+}
+
+/* BOTONES */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #80e85b;
+  color: #102019;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+  background: #b4ff87;
+  box-shadow: 0 0 15px #80e85b;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background: #596273;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* PERSONAJES */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+/* PAGINACIÓN */
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 35px 0;
+}
+
+/* MENSAJES */
+.error {
+  color: #ff7777;
+  text-align: center;
+}
+
+.mensaje {
+  text-align: center;
+  font-size: 18px;
+}
+
+/* FORMULARIO */
+hr {
+  margin: 45px 0;
+  border: none;
+  border-top: 1px solid #526b85;
+}
+
+.formulario {
+  max-width: 600px;
+  margin: auto;
+  padding: 25px;
+  background: rgba(17, 28, 52, 0.95);
+  border: 1px solid #80e85b;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #80e85330;
+}
+
+.formulario h2 {
+  text-align: center;
+}
+
+.formulario form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.formulario textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.respuesta {
+  margin-top: 20px;
+  padding: 15px;
+  background: #173d35;
+  border: 1px solid #80e85b;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .buscador {
+    flex-direction: column;
+  }
+
+  .buscador input {
+    width: 100%;
+  }
+
+  .paginacion {
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+}

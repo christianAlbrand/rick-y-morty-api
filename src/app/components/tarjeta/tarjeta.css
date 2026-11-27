@@ -1,0 +1,34 @@
+
+.tarjeta {
+  background: #151d36;
+  color: white;
+  border: 1px solid #344966;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px #0006;
+  transition: 0.3s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-7px);
+  border-color: #80e85b;
+  box-shadow: 0 0 20px #80e85355;
+}
+
+.tarjeta img {
+  width: 100%;
+  display: block;
+}
+
+.contenido {
+  padding: 15px;
+}
+
+.contenido h2 {
+  color: #8df5b5;
+  margin-top: 0;
+}
+
+.contenido p {
+  color: #d0d8e8;
+}

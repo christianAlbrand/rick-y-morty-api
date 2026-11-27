@@ -1,0 +1,127 @@
+
+<div class="contenedor">
+
+  <h1>Catálogo de Rick and Morty</h1>
+
+  <!-- BUSCADOR -->
+  <div class="buscador">
+    <input
+      type="text"
+      placeholder="Buscar personaje por nombre..."
+      [ngModel]="nombre()"
+      (ngModelChange)="nombre.set($event)"
+      (keyup.enter)="buscar()"
+    >
+
+    <button (click)="buscar()">
+      Buscar
+    </button>
+  </div>
+
+  <!-- LISTA DE PERSONAJES -->
+  @if (cargando()) {
+
+    <p class="mensaje">Cargando personajes...</p>
+
+  } @else if (error()) {
+
+    <p class="error">{{ error() }}</p>
+
+  } @else {
+
+    <div class="grid">
+
+      @for (p of personajes(); track p.id) {
+        <app-tarjeta [personaje]="p" />
+      } @empty {
+        <p>No se encontraron personajes.</p>
+      }
+
+    </div>
+
+    <!-- PAGINACIÓN -->
+    @if (info()) {
+
+      <div class="paginacion">
+
+        <button
+          (click)="anterior()"
+          [disabled]="!info()?.prev || cargando()"
+        >
+          Anterior
+        </button>
+
+        <span>
+          Página {{ pagina() }} de {{ info()?.pages }}
+        </span>
+
+        <button
+          (click)="siguiente()"
+          [disabled]="!info()?.next || cargando()"
+        >
+          Siguiente
+        </button>
+
+      </div>
+
+    }
+
+  }
+
+  <hr>
+
+  <!-- FORMULARIO POST -->
+  <section class="formulario">
+
+    <h2>Crear publicación</h2>
+
+    <form (ngSubmit)="crearPost()">
+
+      <input
+        type="text"
+        placeholder="Título"
+        [ngModel]="titulo()"
+        (ngModelChange)="titulo.set($event)"
+        name="titulo"
+        required
+      >
+
+      <textarea
+        placeholder="Contenido de la publicación"
+        [ngModel]="contenido()"
+        (ngModelChange)="contenido.set($event)"
+        name="contenido"
+        required
+      ></textarea>
+
+      <button type="submit" [disabled]="enviando()">
+        {{ enviando() ? 'Enviando...' : 'Enviar publicación' }}
+      </button>
+
+    </form>
+
+    @if (errorPost()) {
+      <p class="error">{{ errorPost() }}</p>
+    }
+
+    @if (respuestaPost()) {
+
+      <div class="respuesta">
+
+        <h3>Publicación creada correctamente</h3>
+
+        <p><strong>ID:</strong> {{ respuestaPost()?.id }}</p>
+
+        <p><strong>Título:</strong> {{ respuestaPost()?.title }}</p>
+
+        <p><strong>Contenido:</strong> {{ respuestaPost()?.body }}</p>
+
+        <p><strong>Usuario:</strong> {{ respuestaPost()?.userId }}</p>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

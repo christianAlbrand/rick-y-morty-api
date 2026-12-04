@@ -1,7 +1,9 @@
 <div class="tarjeta">
+
   <img [src]="personaje().image" [alt]="personaje().name">
 
   <div class="contenido">
+
     <h2>{{ personaje().name }}</h2>
 
     <p>
@@ -13,5 +15,11 @@
       <strong>Estado:</strong>
       {{ personaje().status }}
     </p>
+
+    <a [routerLink]="['/catalogo', personaje().id]">
+      Ver detalles
+    </a>
+
   </div>
+
 </div>

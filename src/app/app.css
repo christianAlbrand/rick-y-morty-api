@@ -1,0 +1,55 @@
+
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #111a32;
+  border-bottom: 2px solid #80e85b;
+}
+
+.menu h2 {
+  color: #8df5b5;
+  margin: 0;
+}
+
+.enlaces {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.enlaces a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.enlaces a:hover,
+.enlaces a.activo {
+  background: #80e85b;
+  color: #102019;
+}
+
+.enlaces button {
+  background: #80e85b;
+  color: #102019;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .menu {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .enlaces {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+}

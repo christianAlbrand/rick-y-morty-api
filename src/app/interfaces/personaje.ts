@@ -1,11 +1,27 @@
 
+
 export interface Personaje {
   id: number;
   name: string;
   status: string;
   species: string;
+  type: string;
+  gender: string;
   image: string;
+
+  origin: {
+    name: string;
+  };
+
+  location: {
+    name: string;
+  };
+
+  episode: string[];
+  url: string;
+  created: string;
 }
+
 
 export interface RespuestaApi {
   info: {

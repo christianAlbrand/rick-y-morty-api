@@ -1,0 +1,53 @@
+.detalle {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.tarjeta-detalle {
+  display: flex;
+  gap: 30px;
+  max-width: 850px;
+  width: 100%;
+  background: #151d36;
+  border: 1px solid #80e85b;
+  border-radius: 15px;
+  padding: 25px;
+  color: white;
+}
+
+.tarjeta-detalle img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.informacion h1 {
+  color: #8df5b5;
+}
+
+.informacion p {
+  margin: 12px 0;
+}
+
+.informacion button,
+.detalle button {
+  background: #80e85b;
+  color: #102019;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .tarjeta-detalle {
+    flex-direction: column;
+  }
+
+  .tarjeta-detalle img {
+    width: 100%;
+    height: auto;
+  }
+}

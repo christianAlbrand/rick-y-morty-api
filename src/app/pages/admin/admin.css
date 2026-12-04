@@ -1,0 +1,28 @@
+.admin {
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 30px;
+  background: #151d36;
+  border: 1px solid #80e85b;
+  border-radius: 12px;
+  color: white;
+}
+
+.admin h1 {
+  color: #8df5b5;
+}
+
+.admin form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admin textarea {
+  min-height: 150px;
+  resize: vertical;
+  background: #080d24;
+  color: white;
+  padding: 12px;
+  border-radius: 7px;
+}

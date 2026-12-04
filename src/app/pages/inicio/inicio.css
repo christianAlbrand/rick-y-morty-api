@@ -1,0 +1,25 @@
+.inicio {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.inicio h1 {
+  color: #8df5b5;
+  font-size: 36px;
+}
+
+.inicio p {
+  color: white;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.inicio a {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #80e85b;
+  color: #102019;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}

@@ -1,8 +1,10 @@
 
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { ApiService } from '../../services/api';
+
 import {
   Personaje,
   RespuestaApi,
@@ -26,14 +28,11 @@ export class ListaComponent implements OnInit {
   cargando = signal(true);
   error = signal('');
 
-  // Buscador
   nombre = signal('');
   busqueda = signal('');
 
-  // Paginación
   pagina = signal(1);
 
-  // Formulario POST
   titulo = signal('');
   contenido = signal('');
 
@@ -41,10 +40,24 @@ export class ListaComponent implements OnInit {
   respuestaPost = signal<PostCreado | null>(null);
   errorPost = signal('');
 
-  constructor(private api: ApiService) {}
+  constructor(
+    private api: ApiService,
+    private route: ActivatedRoute,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
-    this.cargarPersonajes();
+
+    this.route.queryParamMap.subscribe(params => {
+
+      const numeroPagina = Number(params.get('pagina')) || 1;
+
+      this.pagina.set(Math.max(1, numeroPagina));
+
+      this.cargarPersonajes();
+
+    });
+
   }
 
   cargarPersonajes(): void {
@@ -71,23 +84,47 @@ export class ListaComponent implements OnInit {
   }
 
   buscar(): void {
+
     this.busqueda.set(this.nombre());
-    this.pagina.set(1);
-    this.cargarPersonajes();
+
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { pagina: 1 },
+      queryParamsHandling: 'merge'
+    });
+
   }
 
   anterior(): void {
+
     if (this.info()?.prev) {
-      this.pagina.update(p => p - 1);
-      this.cargarPersonajes();
+
+      const nuevaPagina = this.pagina() - 1;
+
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { pagina: nuevaPagina },
+        queryParamsHandling: 'merge'
+      });
+
     }
+
   }
 
   siguiente(): void {
+
     if (this.info()?.next) {
-      this.pagina.update(p => p + 1);
-      this.cargarPersonajes();
+
+      const nuevaPagina = this.pagina() + 1;
+
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { pagina: nuevaPagina },
+        queryParamsHandling: 'merge'
+      });
+
     }
+
   }
 
   crearPost(): void {
@@ -116,11 +153,12 @@ export class ListaComponent implements OnInit {
         this.contenido.set('');
       },
 
-      error: (err) => {
+      error: () => {
         this.errorPost.set('No se pudo enviar el formulario');
         this.enviando.set(false);
       }
 
     });
+
   }
 }

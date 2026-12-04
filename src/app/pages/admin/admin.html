@@ -1,0 +1,22 @@
+<div class="admin">
+
+  <h1>Panel de administración</h1>
+
+  <p>Bienvenido al área protegida.</p>
+
+  <form>
+
+    <label>Escribe alguna información:</label>
+
+    <textarea
+      [ngModel]="contenido()"
+      (ngModelChange)="detectarCambios($event)"
+      name="contenido"
+      placeholder="Escribe aquí..."
+    ></textarea>
+
+  </form>
+
+  <p>Estado de cambios: {{ hayCambios ? 'Modificado' : 'Sin cambios' }}</p>
+
+</div>

@@ -1,0 +1,41 @@
+<div class="detalle">
+
+  @if (cargando()) {
+
+    <p>Cargando personaje...</p>
+
+  } @else if (error()) {
+
+    <h2>{{ error() }}</h2>
+
+    <button (click)="volver()">Volver</button>
+
+  } @else if (personaje(); as p) {
+
+    <div class="tarjeta-detalle">
+
+      <img [src]="p.image" [alt]="p.name">
+
+      <div class="informacion">
+
+        <h1>{{ p.name }}</h1>
+
+        <p><strong>ID:</strong> {{ p.id }}</p>
+        <p><strong>Estado:</strong> {{ p.status }}</p>
+        <p><strong>Especie:</strong> {{ p.species }}</p>
+        <p><strong>Tipo:</strong> {{ p.type || 'No especificado' }}</p>
+        <p><strong>Género:</strong> {{ p.gender }}</p>
+        <p><strong>Origen:</strong> {{ p.origin.name }}</p>
+        <p><strong>Ubicación:</strong> {{ p.location.name }}</p>
+        <p><strong>Episodios:</strong> {{ p.episode.length }}</p>
+        <p><strong>Creado:</strong> {{ p.created | date:'mediumDate' }}</p>
+
+        <button (click)="volver()">Volver</button>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

@@ -1,0 +1,25 @@
+.no-encontrado {
+  text-align: center;
+  padding: 100px 20px;
+  color: white;
+}
+
+.no-encontrado h1 {
+  font-size: 100px;
+  color: #80e85b;
+  margin: 0;
+}
+
+.no-encontrado h2 {
+  color: #8df5b5;
+}
+
+.no-encontrado a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #80e85b;
+  color: #102019;
+  text-decoration: none;
+  border-radius: 8px;
+}

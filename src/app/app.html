@@ -1,1 +1,30 @@
-<app-lista />
+
+<nav class="menu">
+
+  <h2>Rick and Morty</h2>
+
+  <div class="enlaces">
+
+    <a routerLink="/inicio" routerLinkActive="activo">
+      Inicio
+    </a>
+
+    <a routerLink="/catalogo" routerLinkActive="activo">
+      Catálogo
+    </a>
+
+    <a routerLink="/admin" routerLinkActive="activo">
+      Admin
+    </a>
+
+    @if (auth.isLoggedIn()) {
+      <button (click)="cerrarSesion()">
+        Cerrar sesión
+      </button>
+    }
+
+  </div>
+
+</nav>
+
+<router-outlet />

@@ -1,30 +1,159 @@
 
-<nav class="menu">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
 
-  <h2>Rick and Morty</h2>
+    <a class="navbar-brand" routerLink="/inicio" (click)="navegarYcerrar()">
+      Rick and Morty
+    </a>
 
-  <div class="enlaces">
+    <!-- Botón del menú lateral: solo tablet -->
+    <button
+      class="btn btn-outline-light me-2 d-none d-md-inline-flex d-lg-none"
+      type="button"
+      (click)="abrirMenuLateral()">
+      ☰ Menú lateral
+    </button>
 
-    <a routerLink="/inicio" routerLinkActive="activo">
+    <!-- Hamburguesa: solo móviles -->
+    <button
+      class="navbar-toggler d-md-none"
+      type="button"
+      aria-label="Abrir menú"
+      [attr.aria-expanded]="!menuCerrado"
+      (click)="menuCerrado = !menuCerrado">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navegación: móviles y escritorio -->
+    <div
+      class="collapse navbar-collapse"
+      [ngbCollapse]="menuCerrado">
+
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/inicio"
+            routerLinkActive="activo"
+            (click)="cerrarMenu()">
+            Inicio
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/catalogo"
+            routerLinkActive="activo"
+            (click)="cerrarMenu()">
+            Catálogo
+          </a>
+        </li>
+
+        @if (auth.isLoggedIn()) {
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/admin"
+              routerLinkActive="activo"
+              (click)="cerrarMenu()">
+              Administración
+            </a>
+          </li>
+        } @else {
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/login"
+              routerLinkActive="activo"
+              (click)="cerrarMenu()">
+              Iniciar sesión
+            </a>
+          </li>
+        }
+
+      </ul>
+
+      @if (auth.isLoggedIn()) {
+        <div ngbDropdown class="d-flex">
+
+          <button
+            class="btn btn-outline-light dropdown-toggle"
+            type="button"
+            ngbDropdownToggle>
+            Mi cuenta
+          </button>
+
+          <div ngbDropdownMenu class="dropdown-menu dropdown-menu-end">
+            <button
+              ngbDropdownItem
+              type="button"
+              (click)="confirmarCerrarSesion()">
+              Cerrar sesión
+            </button>
+          </div>
+
+        </div>
+      }
+
+    </div>
+  </div>
+</nav>
+
+<!-- Fondo oscuro: solo tablet -->
+@if (menuLateralAbierto) {
+  <div
+    class="fondo-menu d-none d-md-block d-lg-none"
+    (click)="cerrarMenuLateral()">
+  </div>
+}
+
+<!-- Menú lateral: solo tablet -->
+<aside
+  class="menu-lateral d-none d-md-block d-lg-none"
+  [@menuLateral]="menuLateralAbierto ? 'abierto' : 'cerrado'"
+  [attr.aria-hidden]="!menuLateralAbierto">
+
+  <div class="menu-lateral-header">
+    <h4>Rick and Morty</h4>
+
+    <button
+      class="btn-close btn-close-white"
+      aria-label="Cerrar menú"
+      (click)="cerrarMenuLateral()">
+    </button>
+  </div>
+
+  <div class="menu-lateral-contenido">
+
+    <a routerLink="/inicio" (click)="navegarYcerrar()">
       Inicio
     </a>
 
-    <a routerLink="/catalogo" routerLinkActive="activo">
+    <a routerLink="/catalogo" (click)="navegarYcerrar()">
       Catálogo
     </a>
 
-    <a routerLink="/admin" routerLinkActive="activo">
-      Admin
-    </a>
-
     @if (auth.isLoggedIn()) {
-      <button (click)="cerrarSesion()">
+      <a routerLink="/admin" (click)="navegarYcerrar()">
+        Administración
+      </a>
+
+      <button
+        class="btn btn-danger mt-3"
+        (click)="confirmarCerrarSesion(); cerrarMenuLateral()">
         Cerrar sesión
       </button>
+    } @else {
+      <a routerLink="/login" (click)="navegarYcerrar()">
+        Iniciar sesión
+      </a>
     }
 
   </div>
+</aside>
 
-</nav>
-
-<router-outlet />
+<main class="container-fluid py-4">
+  <router-outlet></router-outlet>
+</main>

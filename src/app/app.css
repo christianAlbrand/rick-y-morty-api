@@ -1,55 +1,264 @@
 
-.menu {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 30px;
-  background: #111a32;
-  border-bottom: 2px solid #80e85b;
+/* =====================================
+   ESTILOS GENERALES
+===================================== */
+
+* {
+  box-sizing: border-box;
 }
 
-.menu h2 {
-  color: #8df5b5;
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+  padding: 12px 24px;
+  background: #080d24 !important;
+  border-bottom: 1px solid #80e85b;
+  box-shadow: 0 3px 15px #80e85325;
+}
+
+.navbar .container-fluid {
+  min-width: 0;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #c6da29 !important;
+  font-size: 1.3rem;
+}
+
+.nav-link {
+  margin: 0 8px;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.activo {
+  color: #c6da29 !important;
+}
+
+.dropdown-menu {
+  background-color: #151d36;
+  border: 1px solid #80e85b;
+}
+
+.dropdown-item {
+  color: white;
+}
+
+.dropdown-item:hover {
+  background-color: #343a40;
+  color: #c6da29;
+}
+
+.navbar-collapse {
+  transition: all 0.3s ease;
+}
+
+/* =====================================
+   MENÚ LATERAL
+===================================== */
+
+.menu-lateral {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  max-width: 85vw;
+  height: 100dvh;
+  background: #080d24;
+  color: white;
+  z-index: 1050;
+  box-shadow: 5px 0 20px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+}
+
+.menu-lateral-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 25px 20px;
+  border-bottom: 1px solid #80e85b;
+}
+
+.menu-lateral-header h4 {
+  color: #c6da29;
   margin: 0;
 }
 
-.enlaces {
+.menu-lateral-contenido {
   display: flex;
-  align-items: center;
-  gap: 20px;
+  flex-direction: column;
+  padding: 20px;
+  gap: 15px;
 }
 
-.enlaces a {
+.menu-lateral-contenido a {
   color: white;
   text-decoration: none;
-  padding: 10px;
+  padding: 12px;
   border-radius: 6px;
+  transition: background 200ms;
 }
 
-.enlaces a:hover,
-.enlaces a.activo {
-  background: #80e85b;
-  color: #102019;
+.menu-lateral-contenido a:hover {
+  background: #151d36;
+  color: #80e85b;
 }
 
-.enlaces button {
-  background: #80e85b;
-  color: #102019;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 6px;
-  cursor: pointer;
+.fondo-menu {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1040;
 }
 
-@media (max-width: 650px) {
-  .menu {
-    flex-direction: column;
-    gap: 15px;
+/* =====================================
+   TRANSICIONES ENTRE PÁGINAS
+===================================== */
+
+::view-transition-old(root) {
+  animation: salirPagina 200ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: entrarPagina 300ms ease-out both;
+}
+
+@keyframes salirPagina {
+  from {
+    opacity: 1;
+    transform: translateY(0);
   }
 
-  .enlaces {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
+  to {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes entrarPagina {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   RESPONSIVE NAVBAR
+===================================== */
+
+@media (max-width: 991.98px) {
+  .navbar {
+    padding: 10px 14px;
+  }
+
+  .navbar-collapse {
+    padding-top: 15px;
+  }
+
+  .navbar-nav {
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px;
+  }
+
+  .navbar .container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .navbar-brand {
+    font-size: 1rem;
+    margin-right: auto;
+  }
+
+  .navbar .container-fluid > .btn {
+    padding: 6px 9px;
+    font-size: 0.78rem;
+    margin-right: 6px !important;
+    white-space: nowrap;
+  }
+
+  .navbar-toggler {
+    padding: 5px 7px;
+  }
+
+  .navbar-toggler-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .menu-lateral-header {
+    padding: 20px 15px;
+  }
+}
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Móviles: hamburguesa */
+@media (max-width: 767.98px) {
+  .navbar-toggler {
+    display: inline-block !important;
+  }
+
+  .menu-lateral,
+  .fondo-menu {
+    display: none !important;
+  }
+}
+
+/* Tablets: menú lateral */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .navbar-toggler,
+  .navbar-collapse {
+    display: none !important;
+  }
+}
+
+/* Escritorio: navbar completo */
+@media (min-width: 992px) {
+  .navbar-collapse {
+    display: flex !important;
+  }
+
+  .menu-lateral,
+  .fondo-menu {
+    display: none !important;
   }
 }

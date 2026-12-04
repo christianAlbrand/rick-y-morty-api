@@ -2,6 +2,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { ApiService } from '../../services/api';
 
@@ -16,7 +17,7 @@ import { TarjetaComponent } from '../tarjeta/tarjeta';
 @Component({
   selector: 'app-lista',
   standalone: true,
-  imports: [TarjetaComponent, FormsModule],
+  imports: [TarjetaComponent, FormsModule, NgbPaginationModule],
   templateUrl: './lista.html',
   styleUrl: './lista.css'
 })
@@ -47,21 +48,16 @@ export class ListaComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-
     this.route.queryParamMap.subscribe(params => {
-
       const numeroPagina = Number(params.get('pagina')) || 1;
 
       this.pagina.set(Math.max(1, numeroPagina));
 
       this.cargarPersonajes();
-
     });
-
   }
 
   cargarPersonajes(): void {
-
     this.cargando.set(true);
     this.error.set('');
 
@@ -84,51 +80,28 @@ export class ListaComponent implements OnInit {
   }
 
   buscar(): void {
-
     this.busqueda.set(this.nombre());
 
+    if (this.pagina() === 1) {
+      this.cargarPersonajes();
+    } else {
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { pagina: 1 },
+        queryParamsHandling: 'merge'
+      });
+    }
+  }
+
+  cambiarPagina(nuevaPagina: number): void {
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { pagina: 1 },
+      queryParams: { pagina: nuevaPagina },
       queryParamsHandling: 'merge'
     });
-
-  }
-
-  anterior(): void {
-
-    if (this.info()?.prev) {
-
-      const nuevaPagina = this.pagina() - 1;
-
-      this.router.navigate([], {
-        relativeTo: this.route,
-        queryParams: { pagina: nuevaPagina },
-        queryParamsHandling: 'merge'
-      });
-
-    }
-
-  }
-
-  siguiente(): void {
-
-    if (this.info()?.next) {
-
-      const nuevaPagina = this.pagina() + 1;
-
-      this.router.navigate([], {
-        relativeTo: this.route,
-        queryParams: { pagina: nuevaPagina },
-        queryParamsHandling: 'merge'
-      });
-
-    }
-
   }
 
   crearPost(): void {
-
     if (!this.titulo().trim() || !this.contenido().trim()) {
       this.errorPost.set('Completa todos los campos');
       return;
@@ -159,6 +132,5 @@ export class ListaComponent implements OnInit {
       }
 
     });
-
   }
 }

@@ -176,15 +176,15 @@ Se adaptó la interfaz para funcionar en diferentes resoluciones.
 
 **Móvil — 375 px**
 
-![Vista móvil de 375 px](docs/capturas/movil-375.png)
+![Vista móvil de 375 px](docs/capturas-pantalla/Movil.png)
 
 **Tablet — 768 px**
 
-![Vista tablet de 768 px](docs/capturas/tablet-768.png)
+![Vista tablet de 768 px](docs/capturas-pantalla/Tablet.png)
 
 **Escritorio — 1280 px**
 
-![Vista escritorio de 1280 px](docs/capturas/escritorio-1280.png)
+![Vista escritorio de 1280 px](docs/capturas-pantalla/Escritorio.png)
 
 ## ✨ Animaciones y transiciones
 
